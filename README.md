@@ -76,16 +76,25 @@ Example chatbot input: *INNER JOIN ve LEFT JOIN arasındaki fark nedir?*
 
 The application currently references GPT-3.5-Turbo. Access to that model depends on the API account and model availability; change the model identifier in the code to a supported model if needed. The legacy `main.py` uses an older OpenAI SDK interface and may not work with the latest SDK. The Streamlit app and quiz script use the newer client interface.
 
-This is a prompt-based educational prototype, not a RAG system or SQL execution engine. It does not connect to a database, validate generated queries, grade learner responses or guarantee correct answers. Topic restrictions are prompt-based rather than a security boundary. No quantitative evaluation or live deployment has been verified.
+This is a prompt-based educational prototype, not a RAG system or SQL execution engine. The original chatbot does not connect to a database or grade responses; the separate practice lab below adds local SQLite execution and result-based grading. Neither guarantees correct answers. Topic restrictions are prompt-based rather than a security boundary. No quantitative evaluation or live deployment has been verified.
 
 ## Roadmap
 
 - [ ] Unify API client code and make model selection configurable.
 - [ ] Add structured quiz output and answer validation.
 - [ ] Add automated tests and dependency version pinning.
-- [ ] Add optional sandboxed SQL practice exercises.
+- [x] Add local read-only SQL practice exercises.
 - [ ] Add screenshots and a reproducible demo.
 
 ## Author
 
 Salih Bağcı — [GitHub](https://github.com/salihbagci)
+
+## Interactive SQL practice lab
+
+The standalone practice app uses a disposable in-memory SQLite database, read-only authorizer, restricted functions, query budget and result limit. It compares result multisets against reference queries on the sample dataset. This is a local learning prototype, not a hardened multi-tenant sandbox or proof of SQL semantic equivalence. No API key is needed for this module.
+
+```bash
+python -m unittest test_practice -v
+python -m streamlit run practice_app.py
+```
