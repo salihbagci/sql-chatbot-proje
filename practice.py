@@ -23,7 +23,7 @@ def execute(query):
         def authorize(action, arg1, arg2, dbname, source):
             if action not in allowed:
                 return sqlite3.SQLITE_DENY
-            if action == sqlite3.SQLITE_READ and (dbname != "main" or arg1 != "employees"):
+            if action == sqlite3.SQLITE_READ and (arg1 != "employees" or dbname not in ("main", None)):
                 return sqlite3.SQLITE_DENY
             if action == sqlite3.SQLITE_FUNCTION and (arg2 or "").lower() not in safe_functions:
                 return sqlite3.SQLITE_DENY
