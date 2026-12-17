@@ -98,3 +98,21 @@ The standalone practice app uses a disposable in-memory SQLite database, read-on
 python -m unittest test_practice -v
 python -m streamlit run practice_app.py
 ```
+
+## Lightweight local demo and Docker
+
+The practice demo runs the local SQLite exercises without an OpenAI API key.
+
+```bash
+python -m pip install -r requirements-demo.txt
+python -m streamlit run practice_app.py
+```
+
+Or use Docker:
+
+```bash
+docker build -t sql-chatbot-proje-demo .
+docker run --rm -p 127.0.0.1:8501:8501 sql-chatbot-proje-demo
+```
+
+Open http://localhost:8501. The Docker image contains only the lightweight demo, not the full LLM/API application. GitHub Actions is configured to run core unit tests on Python 3.11 and 3.12 on pushes and pull requests. See the Actions tab for actual run results.
